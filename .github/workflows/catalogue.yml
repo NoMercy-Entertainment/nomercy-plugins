@@ -64,15 +64,14 @@ jobs:
       # ones that mean something.
       - name: Publish
         if: github.event_name != 'pull_request'
+        # Through the GitHub API, so GitHub signs the commit (the runner holds no key).
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
           git diff --quiet -- index.json && { echo "nothing to publish"; exit 0; }
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.json
-          git commit -m "catalogue: rebuild from sources"
-          git push
+          bash tools/signed-commit.sh "$GITHUB_REPOSITORY" "${GITHUB_REF_NAME}" \
+            "catalogue: rebuild from sources" index.json
 
       - name: Report source problems
         if: steps.rebuild.outcome == 'failure'
