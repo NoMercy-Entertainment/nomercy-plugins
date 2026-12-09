@@ -10,6 +10,13 @@
       "projectUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin",
       "versions": [
         {
+          "version": "2.0.9",
+          "targetAbi": "12.1",
+          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.9/NoMercy.Plugin.InternetRadio-2.0.9.zip",
+          "checksum": "3f5ef40e3f0490a38c4d648cb3886453f0a8902bf119d5c61d184e1ddd587d45",
+          "timestamp": "2026-12-09T01:13:26Z"
+        },
+        {
           "version": "2.0.8",
           "targetAbi": "12.1",
           "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.8/NoMercy.Plugin.InternetRadio-2.0.8.zip",
