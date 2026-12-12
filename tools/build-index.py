@@ -45,6 +45,10 @@ INDEX = ROOT / "index.json"
 ULID = re.compile(r"^[0-9A-HJKMNP-TV-Z]{26}$")
 SHA256 = re.compile(r"^[a-f0-9]{64}$")
 VERSION = re.compile(r"^\d+(\.\d+){1,3}$")
+# 64 bytes of ed25519 signature, base64: 86 characters and two padding signs.
+SIGNATURE = re.compile(r"^[A-Za-z0-9+/]{86}==$")
+# What the marketplace puts on a version; they travel together or not at all.
+SIGNED_FIELDS = ("signature", "kid", "capabilities")
 
 
 def order(version: str) -> tuple[int, ...]:
@@ -61,7 +65,36 @@ def complain(where: str, message: str) -> None:
     print(f"  {where}: {message}", file=sys.stderr)
 
 
-def check_plugin(plugin: dict, where: str, problems: list[str]) -> bool:
+def check_signing(plugin: dict, version: dict, where: str, required: bool, problems: list[str]) -> bool:
+    """A signed version carries everything the server rebuilds the signed subject from."""
+    number = version.get("version", "")
+    signed = bool(version.get("signature") or version.get("kid"))
+
+    if not signed:
+        if required:
+            problems.append(f"{where}: {number} has no signature and this catalogue requires one")
+        return not required
+
+    ok = True
+    wanted = {"kid": version.get("kid"), "publisherId": plugin.get("publisherId"), "tier": plugin.get("tier")}
+    for field, value in wanted.items():
+        if not value:
+            problems.append(f"{where}: {number} is signed but has no {field}, which the signature covers")
+            ok = False
+
+    if not SIGNATURE.match(version.get("signature") or ""):
+        problems.append(f"{where}: {number} has a signature that is not a base64 ed25519 signature")
+        ok = False
+
+    capabilities = version.get("capabilities", [])
+    if not isinstance(capabilities, list) or not all(isinstance(item, str) for item in capabilities):
+        problems.append(f"{where}: {number} has capabilities that are not a list of strings")
+        ok = False
+
+    return ok
+
+
+def check_plugin(plugin: dict, where: str, problems: list[str], require_signatures: bool = False) -> bool:
     """Whether this plugin entry is fit to publish, saying why when it is not."""
     ok = True
 
@@ -91,6 +124,9 @@ def check_plugin(plugin: dict, where: str, problems: list[str]) -> bool:
             problems.append(f"{where}: {number} has a checksum that is not lowercase sha-256 hex")
             ok = False
 
+        if not check_signing(plugin, version, where, require_signatures, problems):
+            ok = False
+
     return ok
 
 
@@ -101,9 +137,16 @@ def merge(index: dict, plugin: dict) -> None:
             continue
 
         # What the plugin says about itself is its own to change.
-        for field in ("name", "description", "author", "projectUrl"):
+        for field in ("name", "description", "author", "projectUrl", "publisherId", "tier"):
             if plugin.get(field):
                 existing[field] = plugin[field]
+
+        # A version listed unsigned gains its signature once the source carries it.
+        incoming = {version["version"]: version for version in plugin["versions"]}
+        for version in existing["versions"]:
+            signed = incoming.get(version["version"], {})
+            if signed.get("signature") and not version.get("signature"):
+                version.update({field: signed[field] for field in SIGNED_FIELDS if field in signed})
 
         known = {version["version"] for version in existing["versions"]}
         existing["versions"] += [
@@ -118,7 +161,9 @@ def merge(index: dict, plugin: dict) -> None:
 def main() -> int:
     checking = "--check" in sys.argv
 
-    sources = json.loads(SOURCES.read_text(encoding="utf-8"))["sources"]
+    settings = json.loads(SOURCES.read_text(encoding="utf-8"))
+    sources = settings["sources"]
+    require_signatures = bool(settings.get("requireSignatures", False))
     index = json.loads(INDEX.read_text(encoding="utf-8"))
     before = json.dumps(index, sort_keys=True)
 
@@ -137,7 +182,7 @@ def main() -> int:
             continue
 
         for plugin in document.get("plugins", []):
-            if not check_plugin(plugin, name, problems):
+            if not check_plugin(plugin, name, problems, require_signatures):
                 continue
 
             identity = plugin["id"]

@@ -63,6 +63,67 @@ class BadSourceIsSkipped(unittest.TestCase):
         self.assertEqual(versions, ["1.1.0", "1.0.0"])
 
 
+SIG = "A" * 86 + "=="
+
+
+def signed_plugin(**version_extra):
+    version = {"version": "1.0.0", "downloadUrl": "https://good.example.test/1.0.0.zip", "checksum": SHA,
+               "signature": SIG, "kid": "key-1", "capabilities": ["network"], **version_extra}
+    return {"id": PLUGIN_ID, "name": "Example", "description": "d", "publisherId": "pub-1",
+            "tier": "free", "versions": [version]}
+
+
+class SignedVersions(unittest.TestCase):
+    """Index versions carry the marketplace signature the server enforces (plugins#8)."""
+
+    def problems(self, plugin, require=False):
+        found: list[str] = []
+        bi.check_plugin(plugin, "t", found, require_signatures=require)
+        return found
+
+    def test_a_complete_signed_version_is_fit(self):
+        self.assertEqual(self.problems(signed_plugin()), [])
+
+    def test_a_signature_without_its_key_id_is_refused(self):
+        plugin = signed_plugin()
+        del plugin["versions"][0]["kid"]
+        self.assertTrue(any("kid" in p for p in self.problems(plugin)))
+
+    def test_a_signature_without_publisher_or_tier_is_refused(self):
+        for missing in ("publisherId", "tier"):
+            plugin = signed_plugin()
+            del plugin[missing]
+            self.assertTrue(any(missing in p for p in self.problems(plugin)), missing)
+
+    def test_a_signature_that_is_not_ed25519_sized_base64_is_refused(self):
+        self.assertTrue(self.problems(signed_plugin(signature="not a signature")))
+
+    def test_unsigned_is_fit_until_signatures_are_required(self):
+        plugin = signed_plugin()
+        for field in ("signature", "kid", "capabilities"):
+            del plugin["versions"][0][field]
+        self.assertEqual(self.problems(plugin), [])
+        self.assertTrue(any("signature" in p for p in self.problems(plugin, require=True)))
+
+    def test_a_later_signature_reaches_a_version_already_listed(self):
+        index = {"plugins": [{"id": PLUGIN_ID, "name": "Example", "versions": [
+            {"version": "1.0.0", "downloadUrl": "https://good.example.test/1.0.0.zip", "checksum": SHA}]}]}
+        bi.merge(index, signed_plugin())
+        entry = index["plugins"][0]
+        self.assertEqual(entry["versions"][0]["signature"], SIG)
+        self.assertEqual(entry["versions"][0]["kid"], "key-1")
+        self.assertEqual((entry["publisherId"], entry["tier"]), ("pub-1", "free"))
+
+    def test_the_committed_index_meets_the_signing_setting(self):
+        root = HERE.parent
+        required = json.loads((root / "sources.json").read_text(encoding="utf-8")).get("requireSignatures", False)
+        index = json.loads((root / "index.json").read_text(encoding="utf-8"))
+        for plugin in index["plugins"]:
+            found: list[str] = []
+            bi.check_plugin(plugin, "index.json", found, require_signatures=required)
+            self.assertEqual(found, [])
+
+
 def run_job(event: str, rebuild_exit: int):
     """Which steps run, and how the job ends, for the real catalogue.yml (GitHub's rules)."""
     import yaml

@@ -1,5 +1,6 @@
 {
   "$comment": "Every plugin index this catalogue gathers from. One entry per plugin, added once, by pull request. See README.md § Listing your plugin.",
+  "requireSignatures": false,
   "sources": [
     {
       "name": "Torrent Downloader",

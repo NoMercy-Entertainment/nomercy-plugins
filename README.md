@@ -85,6 +85,10 @@ manifest, and a folder missing its dependencies fails to load with nothing said 
 anything is copied into place. Without one, the catalogue marks the version unverified and
 tells the owner so in the confirmation prompt.
 
+A version the marketplace has signed also carries `signature`, `kid` and `capabilities`, and its
+plugin carries `publisherId` and `tier`; the build copies them from the source and refuses a
+partial set. `requireSignatures` in `sources.json` makes them mandatory for every version.
+
 You host your own binaries. This repository points at them and never mirrors them, so you
 keep control of your releases and nothing here goes stale when you cut a new one.
 
