@@ -69,6 +69,11 @@ jobs:
         continue-on-error: true
         run: python tools/build-index.py
 
+      # The rebuilt file is what servers read, so it is checked again before it is published.
+      - name: Validate the rebuilt index
+        if: github.event_name != 'pull_request'
+        run: node tools/validate-index.mjs
+
       # Only when it really changed. A commit per scheduled run would bury the
       # ones that mean something.
       - name: Publish
