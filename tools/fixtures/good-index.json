@@ -1,0 +1,40 @@
+{
+  "name": "Fixture Repository",
+  "url": "https://example.com/fixture",
+  "plugins": [
+    {
+      "id": "1SBQT26FHF98EBRPYVRGD92CZF",
+      "name": "Paid Example",
+      "description": "A paid plugin with every marketplace field.",
+      "author": "Example Co",
+      "projectUrl": "https://example.com/paid",
+      "publisherId": "example-co",
+      "publisherName": "Example Co",
+      "tier": "paid",
+      "price": { "amount": 4.99, "currency": "EUR", "interval": "once" },
+      "homepage": "https://example.com/paid/home",
+      "supportUrl": "https://example.com/paid/support",
+      "screenshots": ["https://example.com/paid/1.png", "https://example.com/paid/2.png"],
+      "categories": ["Music", "Utilities"],
+      "license": "MIT",
+      "versions": [
+        {
+          "version": "1.2.0",
+          "minServerVersion": "0.9.0",
+          "targetAbi": "12.1",
+          "downloadUrl": "https://example.com/paid/paid-1.2.0.zip",
+          "checksum": "3f5ef40e3f0490a38c4d648cb3886453f0a8902bf119d5c61d184e1ddd587d45",
+          "timestamp": "2026-12-09T01:13:26Z"
+        }
+      ]
+    },
+    {
+      "id": "5KTKRT4Z2Y9P59Y40W5CX4TQKF",
+      "name": "Free Example",
+      "description": "An old-style entry with no marketplace fields.",
+      "versions": [
+        { "version": "1.0", "downloadUrl": "https://example.com/free/free-1.0.zip" }
+      ]
+    }
+  ]
+}

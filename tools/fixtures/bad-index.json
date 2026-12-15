@@ -1,0 +1,22 @@
+{
+  "name": "Bad Fixture",
+  "plugins": [
+    {
+      "id": "not-a-ulid",
+      "name": "Broken",
+      "description": "Every marketplace field is wrong.",
+      "price": { "amount": -1, "currency": "euro" },
+      "homepage": "not a url",
+      "screenshots": ["https://example.com/ok.png", 5],
+      "categories": ["Music", "Music"],
+      "versions": [
+        {
+          "version": "one",
+          "minServerVersion": "latest",
+          "downloadUrl": "https://example.com/broken.zip",
+          "signature": "abc"
+        }
+      ]
+    }
+  ]
+}

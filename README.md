@@ -89,6 +89,32 @@ A version the marketplace has signed also carries `signature`, `kid` and `capabi
 plugin carries `publisherId` and `tier`; the build copies them from the source and refuses a
 partial set. `requireSignatures` in `sources.json` makes them mandatory for every version.
 
+### Marketplace fields (all optional)
+
+A listing may carry these extra fields. Every one is optional, and a server that does not know
+them ignores them, so an index without them stays valid.
+
+On the plugin:
+
+| Field | Meaning |
+| --- | --- |
+| `publisherName` | The publisher's display name. `publisherId` stays the identity. |
+| `price` | `{ "amount": 4.99, "currency": "EUR", "interval": "once" }`. `interval` is `once`, `month` or `year`. No `price` means free; `tier` says whether it is paid. |
+| `homepage` | The plugin's own page, when it differs from `projectUrl`. |
+| `supportUrl` | Where a user asks for help. |
+| `screenshots` | Image URLs, in display order. |
+| `categories` | Category names, no duplicates. |
+| `license` | An SPDX identifier such as `MIT`. |
+
+On a version:
+
+| Field | Meaning |
+| --- | --- |
+| `minServerVersion` | The oldest media server it runs on, dotted numeric such as `0.9.0`. |
+
+Check an index against the schema with `node tools/validate-index.mjs [index.json]`. It needs
+no packages. `npm test` runs its tests, including a check of the real `index.json`.
+
 You host your own binaries. This repository points at them and never mirrors them, so you
 keep control of your releases and nothing here goes stale when you cut a new one.
 

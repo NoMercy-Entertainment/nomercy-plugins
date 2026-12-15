@@ -1,0 +1,9 @@
+{
+  "name": "nomercy-plugins",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "node tools/validate-index.mjs",
+    "test": "node --test tools/validate-index.test.mjs"
+  }
+}
