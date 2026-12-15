@@ -20,6 +20,8 @@ test('bad fixture reports every broken field', () => {
     'plugins[0].homepage',
     'plugins[0].screenshots[1]',
     'plugins[0].categories: has duplicate items',
+    'plugins[0].tier: must be one of free, paid',
+    'plugins[0].supportUrl: is not an http(s) uri',
     'plugins[0].versions[0].version',
     'plugins[0].versions[0].minServerVersion',
     '"signature" needs "kid"',

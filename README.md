@@ -94,6 +94,8 @@ partial set. `requireSignatures` in `sources.json` makes them mandatory for ever
 A listing may carry these extra fields. Every one is optional, and a server that does not know
 them ignores them, so an index without them stays valid.
 
+Every URL field (`homepage`, `supportUrl`, `screenshots`, `downloadUrl`, `projectUrl`) must be an absolute `http` or `https` URL; the validator refuses other schemes. `tier` is `free` or `paid` and nothing else, because the media server reads it as an enum and a different value fails the whole repository refresh.
+
 On the plugin:
 
 | Field | Meaning |

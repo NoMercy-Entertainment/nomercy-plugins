@@ -47,7 +47,8 @@
         },
         "tier": {
           "type": "string",
-          "description": "What the plugin costs; a signature covers it, so a paid listing cannot be re-served as free."
+          "enum": ["free", "paid"],
+          "description": "What the plugin costs, exactly as the media server's PluginTier enum reads it (PluginTier.cs: free, paid); any other value makes the server fail the whole repository refresh. A signature covers it, so a paid listing cannot be re-served as free."
         },
         "publisherName": {
           "type": "string",

@@ -45,6 +45,15 @@ jobs:
           python -m pip install --quiet pyyaml==6.0.3
           python tools/test_catalogue.py
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Validate the index against the schema
+        run: |
+          node --test tools/validate-index.test.mjs
+          node tools/validate-index.mjs
+
       # On a pull request nothing is written. The build runs against what was
       # submitted and fails if it cannot be used, so a broken submission is
       # answered by the run rather than by a reviewer noticing.

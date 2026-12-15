@@ -124,6 +124,44 @@ class SignedVersions(unittest.TestCase):
             self.assertEqual(found, [])
 
 
+class MarketplaceFields(unittest.TestCase):
+    """tier is the media server's PluginTier enum (free, paid); the new fields survive a merge."""
+
+    def test_a_tier_the_server_cannot_read_is_refused(self):
+        found: list[str] = []
+        plugin = signed_plugin()
+        plugin["tier"] = "premium"
+        self.assertFalse(bi.check_plugin(plugin, "t", found))
+        self.assertTrue(any("tier" in p for p in found), found)
+
+    def test_free_and_paid_are_fit(self):
+        for tier in ("free", "paid"):
+            plugin = signed_plugin()
+            plugin["tier"] = tier
+            found: list[str] = []
+            self.assertTrue(bi.check_plugin(plugin, "t", found), found)
+
+    def test_marketplace_fields_reach_a_plugin_already_listed(self):
+        index = {"plugins": [signed_plugin()]}
+        incoming = signed_plugin()
+        incoming.update({"publisherName": "Pub", "price": {"amount": 4.99, "currency": "EUR"},
+                         "homepage": "https://example.test", "supportUrl": "https://example.test/help",
+                         "screenshots": ["https://example.test/a.png"], "categories": ["Music"],
+                         "license": "MIT"})
+        bi.merge(index, incoming)
+        for field in ("publisherName", "price", "homepage", "supportUrl", "screenshots", "categories", "license"):
+            self.assertEqual(index["plugins"][0].get(field), incoming[field], field)
+
+
+class WorkflowRunsTheValidator(unittest.TestCase):
+    def test_the_workflow_runs_the_node_tests_and_the_validator(self):
+        import yaml
+        wf = yaml.safe_load((HERE.parent / ".github/workflows/catalogue.yml").read_text(encoding="utf-8"))
+        text = "\n".join(str(step.get("run", "")) for step in wf["jobs"]["catalogue"]["steps"])
+        self.assertIn("validate-index.test.mjs", text)
+        self.assertIn("tools/validate-index.mjs", text)
+
+
 def run_job(event: str, rebuild_exit: int):
     """Which steps run, and how the job ends, for the real catalogue.yml (GitHub's rules)."""
     import yaml

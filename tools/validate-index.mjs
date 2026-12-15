@@ -4,6 +4,8 @@
 // minItems, minLength, pattern, enum, minimum, uniqueItems, format (uri,
 // date-time), dependentRequired and local $ref. Unknown members are allowed,
 // as they are for the media server (it ignores what it does not know).
+// format "uri" is checked as an absolute http(s) URL, which is stricter than
+// JSON Schema's generic uri: other schemes (ftp:, file:) are refused on purpose.
 //
 // Usage: node tools/validate-index.mjs [index.json] [schema.json]
 import { readFileSync } from 'node:fs';

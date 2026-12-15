@@ -7,6 +7,8 @@
       "description": "Every marketplace field is wrong.",
       "price": { "amount": -1, "currency": "euro" },
       "homepage": "not a url",
+      "tier": "premium",
+      "supportUrl": "ftp://example.com/help",
       "screenshots": ["https://example.com/ok.png", 5],
       "categories": ["Music", "Music"],
       "versions": [

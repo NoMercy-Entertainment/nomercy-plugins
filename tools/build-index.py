@@ -48,6 +48,10 @@ VERSION = re.compile(r"^\d+(\.\d+){1,3}$")
 # 64 bytes of ed25519 signature, base64: 86 characters and two padding signs.
 SIGNATURE = re.compile(r"^[A-Za-z0-9+/]{86}==$")
 # What the marketplace puts on a version; they travel together or not at all.
+TIERS = ("free", "paid")
+# build-index does not validate the optional marketplace fields beyond tier; tools/validate-index.mjs
+# checks the whole index against schema.json.
+MARKETPLACE_FIELDS = ("publisherName", "price", "homepage", "supportUrl", "screenshots", "categories", "license")
 SIGNED_FIELDS = ("signature", "kid", "capabilities")
 
 
@@ -103,6 +107,11 @@ def check_plugin(plugin: dict, where: str, problems: list[str], require_signatur
             problems.append(f"{where}: a plugin has no {field}")
             ok = False
 
+    # The server reads tier as its PluginTier enum (free, paid); anything else fails the whole refresh.
+    if "tier" in plugin and plugin["tier"] not in TIERS:
+        problems.append(f"{where}: tier '{plugin['tier']}' is not one of free, paid")
+        ok = False
+
     identity = plugin.get("id", "")
     if identity and not ULID.match(identity):
         problems.append(f"{where}: '{identity}' is not a Ulid (26 of 0-9 A-Z, no I L O U)")
@@ -137,7 +146,7 @@ def merge(index: dict, plugin: dict) -> None:
             continue
 
         # What the plugin says about itself is its own to change.
-        for field in ("name", "description", "author", "projectUrl", "publisherId", "tier"):
+        for field in ("name", "description", "author", "projectUrl", "publisherId", "tier", *MARKETPLACE_FIELDS):
             if plugin.get(field):
                 existing[field] = plugin[field]
 
