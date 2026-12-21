@@ -1,0 +1,8 @@
+{
+  "$comment": "The marketplace keys this catalogue trusts without being told. A key that is not here is trusted only when one of these endorsed it (keys.json endorsed_by, endorsement). Change this file by pull request.",
+  "keys": [
+    { "kid": "mk_2026_09c", "public_key": "UbpdyF8xAjmWCWF0YWEOhfXO6OIUBcr39VsNw8jMiKQ=" },
+    { "kid": "mk_2026_09b", "public_key": "XY/C4NlknNsxIjkhXMKtv3amk6kqlrGYe/kTc0uU/ro=" },
+    { "kid": "mk_2026_09", "public_key": "8llIlaK+E9+/rLiK246qcOWckL0m0Rs+F65SbPIaDu4=" }
+  ]
+}

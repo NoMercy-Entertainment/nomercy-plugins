@@ -1,26 +1,17 @@
 name: catalogue
 
-# Builds index.json from the sources authors submit, and checks a submission
-# before anyone reads it.
-#
-# index.json used to be typed by hand, one block per version, so a plugin was
-# listed once and went stale the moment it shipped again — its author had to
-# open another pull request for every release. Now an author submits one URL
-# once and their own index says which versions exist.
+# Mirrors the signed marketplace index into index.json for the older servers
+# that still read this file. Every version is verified against the pinned
+# marketplace keys before it is published (tools/build-index.py).
 
 on:
-  # A submission is a change to sources.json. Validate it against the real
-  # thing — fetch what was submitted and read it — rather than reviewing a URL
-  # by eye.
+  # A pull request runs the same build and writes nothing.
   pull_request:
 
-  # Merging a submission publishes it straight away, rather than leaving the
-  # author waiting for whenever the schedule next comes round.
   push:
     branches: [master]
 
-  # Every six hours: this is how a release reaches the catalogue without anyone
-  # being asked. It is the whole point.
+  # Every six hours: a marketplace release, and a revocation, reach older servers.
   schedule:
     - cron: '0 */6 * * *'
 
@@ -42,7 +33,7 @@ jobs:
 
       - name: Test the catalogue tools
         run: |
-          python -m pip install --quiet pyyaml==6.0.3
+          python -m pip install --quiet pyyaml==6.0.3 cryptography==48.0.1
           python tools/test_catalogue.py
 
       - uses: actions/setup-node@v4

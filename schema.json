@@ -120,7 +120,7 @@
         "signature": {
           "type": "string",
           "pattern": "^[A-Za-z0-9+/]{86}==$",
-          "description": "The marketplace's base64 ed25519 signature over this version's canonical subject (id, version, sha256, publisher, tier, capabilities). A server enforces it for the official marketplace; sources.json requireSignatures makes it mandatory here."
+          "description": "The marketplace's base64 ed25519 signature over this version's canonical subject (id, version, sha256, publisher, tier, capabilities). A server enforces it for the official marketplace; this catalogue verifies it before it lists a version, and only the versions that predate signing are listed without one."
         },
         "kid": {
           "type": "string",

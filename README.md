@@ -1,26 +1,39 @@
 # NoMercy Plugins
 
-The plugin index every NoMercy media server reads by default.
+A verified copy of the NoMercy marketplace index, for the media servers that still read it.
 
-A server fetches [`index.json`](index.json), shows what it lists under Dashboard > Plugins >
-Catalogue, and installs from there.
+A current server reads the marketplace itself and checks every signature:
+
+```
+https://api.nomercy.tv/v1/marketplace/index.json
+```
+
+An older server still reads this file, and it checks no signature:
 
 ```
 https://raw.githubusercontent.com/NoMercy-Entertainment/nomercy-plugins/master/index.json
 ```
 
-**`index.json` is generated. Do not edit it by hand.** It is built from
-[`sources.json`](sources.json) by [`tools/build-index.py`](tools/build-index.py), which runs
-on a schedule and whenever `sources.json` changes.
+So the check happens here. [`tools/build-index.py`](tools/build-index.py) runs every six
+hours. It verifies each marketplace version against the keys in
+[`trusted-keys.json`](trusted-keys.json) and writes only the versions that check out.
+
+**`index.json` is generated. Do not edit it by hand.**
 
 ## Listing your plugin
 
-Two steps, and the second happens once in the life of your plugin.
+Publish it on the marketplace: sign in on [nomercy.tv](https://nomercy.tv), open the developer
+console and upload your source. The marketplace builds it, scans it and signs the release.
+The signed release reaches this catalogue on its next run. There is nothing to submit here.
 
-### 1. Publish an index of your own
+A pull request that adds another source to `sources.json` is not accepted. This catalogue
+lists only versions the marketplace signed, because the servers that read it cannot check a
+signature themselves.
 
-One JSON file, on any https host, at a URL that does not move — the raw view of a file in
-your own repository is ideal. It lists every version you have released:
+## Hosting your own index
+
+You do not need the marketplace or this repository. An index is one JSON file on any https
+host, and a server owner can add yours by URL. It lists every version you have released:
 
 ```json
 {
@@ -49,26 +62,24 @@ your own repository is ideal. It lists every version you have released:
 ```
 
 Validate it against [`schema.json`](schema.json). Let your own CI write it when you cut a
-release, so it can never disagree with what you shipped.
-
-### 2. Add its URL here
-
-Open a pull request adding one entry to `sources.json`:
-
-```json
-{ "name": "Example Plugin", "url": "https://example.com/you/example-plugin/raw/master/repository.json" }
-```
-
-That is the whole submission, and **you never have to come back for a new release**. Ship
-1.1.0, let your CI add it to your own index, and this catalogue picks it up on its next run.
-
-The alternative — a pull request here for every version — is what this replaced. It is why
-the catalogue offered a plugin three versions deep whose own CI knew nothing about any of
-them.
+release, so it can never disagree with what you shipped. See
+[Publishing a Plugin Repository](https://docs.nomercy.tv/nomercy-media-server/plugins/repository-index).
 
 ## What gets checked
 
-A pull request is validated before anyone reads it, and the same checks run on every rebuild.
+The same checks run on every rebuild.
+
+**The signature.** A version is listed only when its `signature` verifies against the key its
+`kid` names. The signature covers the plugin id, the version, the `checksum`, the
+`publisherId`, the `tier` and the `capabilities`, so a change to any of them fails the check.
+The key must be in `trusted-keys.json`, or be endorsed by a key that is. A key the marketplace
+revoked is not trusted.
+
+**Revocations.** A version on the marketplace's signed revocation list is removed. A signed
+version the marketplace stopped listing is removed too.
+
+**Trust in the run itself.** When the keys or the revocation list cannot be read or verified,
+the run fails and `index.json` stays as it is.
 
 `id` must be your plugin's **Ulid** — twenty-six characters of Crockford base32, exactly the
 id in your `plugin.json`. **It is not a GUID.** `IPlugin.Id` is a `Ulid`; this repository's
@@ -86,8 +97,7 @@ anything is copied into place. Without one, the catalogue marks the version unve
 tells the owner so in the confirmation prompt.
 
 A version the marketplace has signed also carries `signature`, `kid` and `capabilities`, and its
-plugin carries `publisherId` and `tier`; the build copies them from the source and refuses a
-partial set. `requireSignatures` in `sources.json` makes them mandatory for every version.
+plugin carries `publisherId` and `tier`. The build refuses a partial set.
 
 ### Marketplace fields (all optional)
 
@@ -117,23 +127,15 @@ On a version:
 Check an index against the schema with `node tools/validate-index.mjs [index.json]`. It needs
 no packages. `npm test` runs its tests, including a check of the real `index.json`.
 
-You host your own binaries. This repository points at them and never mirrors them, so you
-keep control of your releases and nothing here goes stale when you cut a new one.
+This repository holds no binaries. A signed version downloads from the marketplace.
 
 ## What the generator will not do
 
-**It never deletes.** A version already in `index.json` stays, even if no source mentions it.
-The entries that predate `sources.json` carry changelogs nothing can regenerate, and a source
-that is briefly offline must not empty the catalogue.
+**It never adds an unsigned version.** The unsigned versions in `index.json` predate signing.
+They stay until the marketplace revokes them, so an older server keeps what it could install.
 
-**It never invents.** Everything written comes from a source or was already there. A source
-that cannot be read is reported and skipped, and the rest is built without it.
-
-## Hosting your own index
-
-You do not need this repository. An index is one JSON file on any https host, and a server
-owner can add yours by URL. See
-[Publishing a Plugin Repository](https://docs.nomercy.tv/nomercy-media-server/plugins/repository-index).
+**It never invents.** Everything written comes from the marketplace or was already there. When
+the marketplace index cannot be read, the catalogue stays as it is and the run fails.
 
 ## What being listed does not grant
 

@@ -1,14 +1,11 @@
 {
-  "$comment": "Every plugin index this catalogue gathers from. One entry per plugin, added once, by pull request. See README.md § Listing your plugin.",
-  "requireSignatures": false,
+  "$comment": "Where this catalogue gathers from. It lists only versions the marketplace signed, so the one source is the marketplace index. See README.md § Listing your plugin.",
+  "keys": "https://api.nomercy.tv/v1/marketplace/keys.json",
+  "revocations": "https://api.nomercy.tv/v1/marketplace/revocations.json",
   "sources": [
     {
-      "name": "Torrent Downloader",
-      "url": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin/raw/branch/master/repository.json"
-    },
-    {
-      "name": "Internet Radio",
-      "url": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/raw/branch/main/repository.json"
+      "name": "NoMercy Marketplace",
+      "url": "https://api.nomercy.tv/v1/marketplace/index.json"
     }
   ]
 }

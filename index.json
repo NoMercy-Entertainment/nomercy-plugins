@@ -6,79 +6,178 @@
       "id": "5KTKRT4Z2Y9P59Y40W5CX4TQKF",
       "name": "Internet Radio",
       "description": "Browse and play internet radio stations in the built-in player.",
-      "author": "NoMercy Community",
+      "author": "Fillz",
       "projectUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin",
       "versions": [
         {
           "version": "2.0.9",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.9.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.9/NoMercy.Plugin.InternetRadio-2.0.9.zip",
-          "checksum": "3f5ef40e3f0490a38c4d648cb3886453f0a8902bf119d5c61d184e1ddd587d45",
-          "timestamp": "2026-12-09T01:13:26Z"
+          "checksum": "b34000db7b94bc2e45a843f58413a79bad6e61eb64d2f225999cfbc1a1d01e9f",
+          "changelog": "Station logos and track titles now load on every server: the plugin asks for the stations' hosts as **, the form the server applies to requests. If you approved the older request (*), the settings page tells you to withdraw it so the new one can be asked.",
+          "timestamp": "2026-12-09T01:14:30+00:00",
+          "signature": "ki/wcjCdXpsiXbQu2RTGz6dZtGJLwQZ/JgQ2nlerIIbvHsJQuam+qd/uHL+ECfNiLofztARkW5XYnDHZtebvAg==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.8",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.8.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.8/NoMercy.Plugin.InternetRadio-2.0.8.zip",
-          "checksum": "ed2ee56ac18af8dc6274b2a43025ba0bb2ed2138f7deb7c80c0dede6935c5e27",
-          "timestamp": "2026-11-17T20:02:45Z"
+          "checksum": "5bff7f2e92f183d1ab6ca03b235c9491cb038327ac5ac5ac6443aea5fcb8b8c2",
+          "changelog": "Genre and all-stations pages load the next sixty stations in place in apps that support it, with Previous and Next kept for older apps. The genre rows are ready to be drawn as the app's own home-page rows, up to 36 stations each, as soon as the app announces it can draw them.",
+          "timestamp": "2026-11-17T20:08:56+00:00",
+          "signature": "1wux8KDna8PjTVgHuCYTp9I4uemS1yWpuiNxHO5yivCpa7LXWXHXh9g3u4inv5yvTeL8JiG1jPy3Vaaog4JYAw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.7",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.7.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.7/NoMercy.Plugin.InternetRadio-2.0.7.zip",
-          "checksum": "0ce0d0aae7df67d05bb39d071ee88c425d943999fead868ef2efdd013a321b5f",
-          "timestamp": "2026-11-17T02:52:43Z"
+          "checksum": "8f0a5a910c828a7b904451913a0d39233c3198cd89650316cac927e5cf3d5f8f",
+          "changelog": "Station logos show again, on every tile and on the station page. The station page is redesigned around a large logo and the station's name as its title, and the settings page now leads with its figures, shows the approvals beside the station list, and lists the genres compactly.",
+          "timestamp": "2026-11-17T02:54:12+00:00",
+          "signature": "H91RD4QHMyTUzwGV3NOlcmRgISBpS05QPwOT96YEQpyCyNFIDOPLTO3Oygy9l7vn3XXuKKgAgxvR1XxwYsq3Bw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.6",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.6.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.6/NoMercy.Plugin.InternetRadio-2.0.6.zip",
-          "checksum": "f49d59902b8c529e72c7a46214fad1ac01f6fe238d801dfd841f352b2083899f",
-          "timestamp": "2026-11-17T02:28:02Z"
+          "checksum": "92b65ccbc218180d6aa63e29a8a3c9d52cd622b140461423eeb6a73d155ee08b",
+          "changelog": "Every station radio-browser carries is now reachable: genre pages and All stations page through all of them, sixty at a time, with Previous and Next. Each genre row on the home page holds up to 36 stations. Logos load as they scroll into view, large ones included. The station page is redesigned around a large logo, with the station's genre, country, language and sound at a glance; Add to queue is gone. Settings now show whether streaming and logos have been approved.",
+          "timestamp": "2026-11-17T02:29:14+00:00",
+          "signature": "28oGZeh0lxQU1eD+WrpGfX+jqMUzvGkfJd47K2x6kbB1U4jBvSpT5jsXMrvT1yMxqHGseK/cSGkb2FiyYwa0Aw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.5",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.5.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.5/NoMercy.Plugin.InternetRadio-2.0.5.zip",
-          "checksum": "13d0c67c66a0b59263e10fbdcf3a612aa6228cb25cf2da7ca5b65189b8ab316d",
-          "timestamp": "2026-11-17T01:21:41Z"
+          "checksum": "c4fb58246d57172ad615e799b9c0c9e6d095b42eb45a93c80064e657c3dfe0e3",
+          "changelog": "Every genre row on the home page now shows the genre's name and a See more button that opens the whole genre. The rows line up with the grids above them.",
+          "timestamp": "2026-11-17T01:23:00+00:00",
+          "signature": "jTOa4RpnFk3JrLOZTYysXj3k/VT1fZacJKF3FMqgDVuR70RpLd8py9RLWNQrX0rL+iTwvrLutQyDT7r9dHmJAQ==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.4",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.4.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.4/NoMercy.Plugin.InternetRadio-2.0.4.zip",
-          "checksum": "8499bf94e1469110a4c058e7beb604556313637051d63d78b4259df8a188c415",
-          "timestamp": "2026-11-17T01:04:31Z"
+          "checksum": "97f9b1d2b8d5c83cbf51c5d8f519de862f704509d5ea2547fd42e3ff20825830",
+          "changelog": "The home page now gives every genre its own row, A to Z, like the app's own home pages: scroll a genre's stations sideways, or use See more to open the whole genre. Popular stays above the rows, and All stations is one click away.",
+          "timestamp": "2026-11-17T01:06:04+00:00",
+          "signature": "uhqqT8gtNPFh3XWjRHnruYoQ8mnemGaLEFOqUjWxmEYEcbOgGT9xsvNy/k4KDLqlbZSE9x+iogDpPwwJ68WFCw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.3",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.3.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.3/NoMercy.Plugin.InternetRadio-2.0.3.zip",
-          "checksum": "12e7ce166fac3df6bc825d35970504e1d40bf9f5d8f318841e79b453774324e2",
-          "timestamp": "2026-11-17T00:12:57Z"
+          "checksum": "16f1a96fec4d5bc7510ee17057e0a53bd92241168a2b4b309abb872c2b9e3561",
+          "changelog": "Every page is rebuilt from clear cards, and the settings page shows the catalogue, genres and your own stations side by side. Cards no longer jump under the pointer, every page fits on a phone, and station tiles now show logos that are too large to send inside the page. The station page lists a station's genre, country, language, bitrate, codec and stream host. Disabling or updating the plugin now waits for its background work to stop.",
+          "timestamp": "2026-11-17T00:15:06+00:00",
+          "signature": "WY8Gy6BM6uUdwI3p1NmFJSKsA3bl7ReBfVOrpfZwI942sEQfxDsD9ligBzedDteDaD8XizsBL/53ijMD1OEPDQ==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.2",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.2.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.2/NoMercy.Plugin.InternetRadio-2.0.2.zip",
-          "checksum": "9fb0784cb0796fadc1b11eb8738a02e0e6f8518f923c7e30e91b1ce7132aa753",
-          "timestamp": "2026-11-16T20:30:42Z"
+          "checksum": "811f4db585bc7c1c364c87482fc05cb31e4a9671bee3d4f5845dcee747f168fd",
+          "changelog": "Every page is laid out on one gutter with proper section headings, and the station page is rebuilt as two clean panels. Tiles show genre and country, Clear search sits beside the result count, and a favourite that radio-browser no longer lists opens again.",
+          "timestamp": "2026-11-16T20:30:48+00:00",
+          "signature": "l6i95AU6Bvd5AB4JqxZilyrJQ92hRt0w5XViPRIF+AaORgYkLx1KqyaRmaQcY+77veY0gGhkifBZg9kKzEtzAQ==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.1",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.1.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.1/NoMercy.Plugin.InternetRadio-2.0.1.zip",
-          "checksum": "d127d7d25872de5184ccddeda536b955cad03908e17a55c32dd2b058b14f58b4",
-          "timestamp": "2026-11-16T20:00:03Z"
+          "checksum": "0cc2b26e57d1d5695f40ee14848387b6fe44c9321ee378eda20633f1b25e40d0",
+          "changelog": "The browse, genre, all-stations and search pages draw again: the search form and the station grids were missing, and the pages were squeezed into one narrow column. Clear search now actually clears the search.",
+          "timestamp": "2026-11-16T20:10:11+00:00",
+          "signature": "8sQDPVNeev+FlijYeabxLzUf46l0bctdDnCJbmb5hlxIoecDeEGA4j6bXT3sb/kjdVxpHxaKCNVzFuNcbijABA==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "2.0.0",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/5KTKRT4Z2Y9P59Y40W5CX4TQKF/2.0.0.zip",
           "targetAbi": "12.1",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin/releases/download/v2.0.0/NoMercy.Plugin.InternetRadio-2.0.0.zip",
-          "checksum": "028efd66d7e6bb37ab4efd412351f8360603e1b22c10d2ce64c4eec99e1bbc03",
+          "checksum": "a6ab3d52cb5b07872792acf3da9bf965b2676d697735deb60ca930f0707fe8e0",
           "changelog": "Built for plugin ABI 12, so it loads on NoMercy MediaServer v0.1.526 and newer, which refuse every 1.x release. Stations play through the server's own media proxy, pages are declared up front, and the owner is asked for network access at install.",
-          "timestamp": "2026-10-15T15:21:55Z"
+          "timestamp": "2026-11-14T07:32:28+00:00",
+          "signature": "l8ChvuevlwC58UCA56P47qxChj2N1CguR27D//zQ+XqEnMym27rdMse5LVexk/K7jt8vmhvWJy7WisHyaVb9Dw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "media.proxy",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "1.2.0",
@@ -104,62 +203,134 @@
           "changelog": "Stations are fetched from radio-browser at runtime; no station data ships with the plugin.",
           "timestamp": "2026-08-03T23:31:02Z"
         }
-      ]
+      ],
+      "publisherId": "01a169be-3c45-711a-b382-ba7559b4de08",
+      "tier": "free"
     },
     {
       "id": "1SBQT26FHF98EBRPYVRGD92CZF",
       "name": "Torrent Downloader",
       "description": "Downloads every episode missing from a TV or anime library and hands it to the encoder.",
-      "author": "NoMercy Community",
+      "author": "Fillz",
       "projectUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin",
       "versions": [
         {
           "version": "0.8.5",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.5.zip",
           "targetAbi": "12.5",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin/releases/download/v0.8.5/NoMercy.Plugin.TorrentDownloader-0.8.5.zip",
-          "checksum": "58988c3f331c8314fcb72b4e77d4857fbe0afc0727dcdb731a14519c5c8f50cb",
+          "checksum": "b44a0cd81fbac2f2eea9ef1102f4e2956625e05551a6277d22d225bd53be49e2",
           "changelog": "No episode is encoded twice, a resumed download finds its peers again, and an update no longer waits on the copy before it.",
-          "timestamp": "2026-11-19T09:02:49Z"
+          "timestamp": "2026-11-19T09:04:44+00:00",
+          "signature": "vdVFUoroDYPIB7hkzKDEssva9STwprXmd/KlTBWdFbITSoDt8bQhVp+nMuqiAd7Q669jgWqkZOURuYhqzvOAAA==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "browser.headless",
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "library.write",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "0.8.4",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.4.zip",
           "targetAbi": "12.5",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin/releases/download/v0.8.4/NoMercy.Plugin.TorrentDownloader-0.8.4.zip",
-          "checksum": "59308ee0a542dcf2d38e543a607fcafee5ff6b0734b540e13923dfe0efc48d84",
+          "checksum": "4bce81318a12733b9322a4d3759a3fadbe59aeac798ce216b95d590f391d2748",
           "changelog": "Seeds and peers on the Downloads page are counted as what they are.",
-          "timestamp": "2026-11-19T01:55:40Z"
+          "timestamp": "2026-11-19T01:58:12+00:00",
+          "signature": "GXieNuxW+cLInRERMRAolNWTgS5kZgoKy0Dsu3f9BJWfXvh7Qo2z7Tn8hf4R15p4BRv6RqFLk9xcoSZSM4nZAw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "browser.headless",
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "library.write",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "0.8.3",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.3.zip",
           "targetAbi": "12.0",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin/releases/download/v0.8.3/NoMercy.Plugin.TorrentDownloader-0.8.3.zip",
-          "checksum": "c63e2af4cbaaeba9900bd625ff8ce8b3039f4a7b4ca904900fb2afad89d10753",
+          "checksum": "033de56abe0d2a780c5d43604fbc257531115c0819b6a4de327ce3e3c50c8ca7",
           "changelog": "A show the library holds no episode of yet can be found and switched on.",
-          "timestamp": "2026-11-19T00:53:15Z"
+          "timestamp": "2026-11-19T01:15:56+00:00",
+          "signature": "yc+ghaexw4ZbO5+2ZZIMTWlJryUi8SqEyLh6Pm1IG83hrpCPYXeb1dWqwo7n5ojY8hCnBaT+J1D/Fn873FM3Cw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "0.8.2",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.2.zip",
           "targetAbi": "12.0",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin/releases/download/v0.8.2/NoMercy.Plugin.TorrentDownloader-0.8.2.zip",
-          "checksum": "02613f74c3f5d382722feed4047da91c5cd0fba153da2f25fc222d70e2b5a95a",
+          "checksum": "2a9d4fa3a97c424835ac41857d58f450ce1a53fd0f3ee2cf5fb9cb08f1b61f6f",
           "changelog": "Save, the show switches and every other button on the plugin's pages work again in the web app.",
-          "timestamp": "2026-11-16T19:27:40Z"
+          "timestamp": "2026-11-16T20:07:04+00:00",
+          "signature": "TKVNT1Iz2Fn1dbJxL46KTKPP76jLcCmGmq7FSBL0U2CGrO/9lcG2EVSw8QOJscGmWmDypqrjCdhPe1y1R8qbAg==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "0.8.1",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.1.zip",
           "targetAbi": "12.0",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin/releases/download/v0.8.1/NoMercy.Plugin.TorrentDownloader-0.8.1.zip",
-          "checksum": "2ac9f18e96e1402fe720e626b9d43a952031804ae61825bfe84478a1b5b02008",
+          "checksum": "c50adb5ab4262556be752604c14df9eee0e9a7803f6bd03b72adb746e9d88b03",
           "changelog": "A TV show downloads only a real release, no table scrolls sideways, and Torrentz2 is gone.",
-          "timestamp": "2026-10-15T16:02:42Z"
+          "timestamp": "2026-11-14T07:31:51+00:00",
+          "signature": "HH2sDOiMIr4IIl65Zg/O865eAF6teujM4DIDs/79ot95l4PRqR66/8diUounORd7udcGtmXBh57UwFJjBtLQBQ==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "0.8.0",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.0.zip",
           "targetAbi": "12.0",
-          "downloadUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin/releases/download/v0.8.0/NoMercy.Plugin.TorrentDownloader-0.8.0.zip",
-          "checksum": "13efca76669db4c4c31cb25f16204e2d36bf5e41959cc40634d08e3fc60cc7b3",
+          "checksum": "d0815650b344367901b307172ebd2eb717dc4f393b983f633dd147b70afb3e73",
           "changelog": "Seven reported problems fixed: finished downloads that never reached the intake folder, providers that failed on Docker, logs too thin to debug with, copies nobody seeds, season packs, and the tables.",
-          "timestamp": "2026-10-15T03:04:21Z"
+          "timestamp": "2026-11-18T06:32:43+00:00",
+          "signature": "785/gjzyFiwzIJPQLDD7VGTIWbQKU28xNE4Tfd/IZpMz3RZQK+C/zf0rTab5Ta6GNqoGvfMfd1/MW8LYO/u/Dw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "network.fetch",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ]
         },
         {
           "version": "0.7.1",
@@ -337,7 +508,9 @@
           "changelog": "Keeps a TV or anime library complete by downloading missing episodes over BitTorrent and handing each one to the server's own encoder.",
           "timestamp": "2026-08-25T15:20:00Z"
         }
-      ]
+      ],
+      "publisherId": "01a169be-3c45-711a-b382-ba7559b4de08",
+      "tier": "free"
     }
   ]
 }
