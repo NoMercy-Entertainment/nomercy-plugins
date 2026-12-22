@@ -24,7 +24,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.8",
@@ -41,7 +42,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.7",
@@ -58,7 +60,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.6",
@@ -75,7 +78,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.5",
@@ -92,7 +96,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.4",
@@ -109,7 +114,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.3",
@@ -126,7 +132,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.2",
@@ -143,7 +150,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.1",
@@ -160,7 +168,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "2.0.0",
@@ -177,7 +186,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "1.2.0",
@@ -233,7 +243,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "0.8.4",
@@ -254,7 +265,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "0.8.3",
@@ -273,7 +285,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "0.8.2",
@@ -292,7 +305,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "0.8.1",
@@ -311,7 +325,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "0.8.0",
@@ -330,7 +345,8 @@
             "rest",
             "scheduler",
             "ui.mount"
-          ]
+          ],
+          "channel": "stable"
         },
         {
           "version": "0.7.1",
