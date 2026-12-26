@@ -5,7 +5,7 @@
     {
       "id": "5KTKRT4Z2Y9P59Y40W5CX4TQKF",
       "name": "Internet Radio",
-      "description": "Browse and play internet radio stations in the built-in player.",
+      "description": "Browse internet radio stations and play them in the NoMercy player.",
       "author": "Fillz",
       "projectUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-radiostation-plugin",
       "versions": [
@@ -220,7 +220,7 @@
     {
       "id": "1SBQT26FHF98EBRPYVRGD92CZF",
       "name": "Torrent Downloader",
-      "description": "Downloads every episode missing from a TV or anime library and hands it to the encoder.",
+      "description": "Looks in your TV and anime libraries for missing episodes, searches the indexers you set up, and hands the finished files to your server.",
       "author": "Fillz",
       "projectUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin",
       "versions": [
