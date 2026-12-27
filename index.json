@@ -225,6 +225,75 @@
       "projectUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin",
       "versions": [
         {
+          "version": "0.8.8",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.8.zip",
+          "targetAbi": "12.5",
+          "checksum": "35c8fae3b3e6053bb423a99670418d1602a2804b42f3f7c9c966aba671c71271",
+          "changelog": "Everything that was known to be wrong after 0.8.7 is closed in this version.\r\n\r\n- A peer that says nothing is asked for one piece at a time, not four at every turn. A peer that chokes has its pieces offered to the others at once.\r\n- An own indexer's API key is used. Write {apikey} in the indexer's address where the key goes. The key goes into the request to that indexer's own host and into nothing else.\r\n- The plugin's browser closes after 60 seconds with nothing to do, and the next page starts it again.\r\n- A browser that goes away in the middle of a solve is a failed solve with its reason, not an error in the run.\r\n- A redirect carries only the cookie of the host it goes to. A redirect to a host that is not permitted is not followed.\r\n- An address that carries a key is never opened in a browser. A user name and password are left out of every address shown and every log line.\r\n- One broken title no longer costs a source its whole answer.\r\n- The run says which hosts did not clear, with the reason.\r\n\r\nNothing needs approving again coming from 0.8.6 or 0.8.7.",
+          "timestamp": "2026-12-27T04:59:18+00:00",
+          "signature": "+jLSiCLSG14cfCn3FCtzsNIuU2CG5E0Zskoi/r2s91gSXVuotPmV36QHKZ8EjEqToR4rKtf/nIQLP0hnzHG5CA==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "browser.headless",
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "library.write",
+            "network.fetch",
+            "process.spawn",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ],
+          "channel": "stable"
+        },
+        {
+          "version": "0.8.7",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.7.zip",
+          "targetAbi": "12.5",
+          "checksum": "6d5a9971bff0baf968bf27667dd76cc5156593c3aa50f662e7ba6a3332c016af",
+          "changelog": "The Sources page says a skipped source in a few words, SceneSource is read wherever it answers, and a plain request no longer calls itself a browser of two years ago.",
+          "timestamp": "2026-12-27T02:21:13+00:00",
+          "signature": "3xPFxmm/9pCVFvbIiFNdmrJLlO/yFQzY8jKCfo6fEex747e2sngf1duSXsay1/xLq1dd5jNURyA0V5J4LL+fBA==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "browser.headless",
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "library.write",
+            "network.fetch",
+            "process.spawn",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ],
+          "channel": "stable"
+        },
+        {
+          "version": "0.8.6",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.6.zip",
+          "targetAbi": "12.5",
+          "checksum": "25bbc89a0a2d51b9c94311bc7a2b5b617d23b172d8bb41f55c122f6e68aa48cf",
+          "changelog": "The sources behind a challenge are read again, in a browser the plugin starts itself, and three sources that had gone quiet answer again.",
+          "timestamp": "2026-12-27T01:27:14+00:00",
+          "signature": "/HNDBuwuB+IIBqVXgZuCv1KFRxgqvUFLso46WNcamiWRBwoybQTQ8pv9GckRGsPK24KsdCVs98Pj504rlb3+DQ==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "browser.headless",
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "library.write",
+            "network.fetch",
+            "process.spawn",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ],
+          "channel": "stable"
+        },
+        {
           "version": "0.8.5",
           "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.5.zip",
           "targetAbi": "12.5",
