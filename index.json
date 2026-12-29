@@ -225,6 +225,29 @@
       "projectUrl": "https://forgejo.phillippepelzer.me/FiLL/nomercy-torrent-plugin",
       "versions": [
         {
+          "version": "0.8.9",
+          "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.9.zip",
+          "targetAbi": "12.5",
+          "checksum": "8a1644fbf208271a9ad7adc847e1a9ec00c2b986e25f74bbc70442ce19ded215",
+          "changelog": "The plugin's browser no longer has a window, and no longer fills up with tabs until it stops working. If your server uses Brave, install this version: from 0.8.6 on, the sources behind a challenge (TorrentBay, 1337x, EZTV, TorrentDownloads) were read less and less, and in the end hardly at all.",
+          "timestamp": "2026-12-29T15:19:38+00:00",
+          "signature": "/RTBLYxiq/B2IIt3Bxm1kfgNNwMhF8pPGGme78KsbyX11YvlVBEF5cVEd+Tn6eNKbS0rn34+23Dvh3vKq4iyDw==",
+          "kid": "mk_2026_09c",
+          "capabilities": [
+            "browser.headless",
+            "encoder.dispatch",
+            "jobs.dispatch",
+            "jobs.status",
+            "library.write",
+            "network.fetch",
+            "process.spawn",
+            "rest",
+            "scheduler",
+            "ui.mount"
+          ],
+          "channel": "stable"
+        },
+        {
           "version": "0.8.8",
           "downloadUrl": "https://api.nomercy.tv/v1/marketplace/plugins/1SBQT26FHF98EBRPYVRGD92CZF/0.8.8.zip",
           "targetAbi": "12.5",
